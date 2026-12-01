@@ -932,6 +932,17 @@ categories:
           They provide good account security and email encryption, with OpenPGP, as well as
           encrypted storage. There is no dedicated app, but it works well with any standard
           mail client with SSL. There's also currently no anonymous payment option.
+      - name: Forward Email
+        url: https://forwardemail.net
+        icon: https://forwardemail.net/img/android-chrome-192x192.png
+        openSource: true
+        github: forwardemail/forwardemail.net
+        securityAudited: true
+        subreddit: forwardemail
+        description: |
+          Open source, self-hostable email provider for custom domains. Paid plans (from $3/month)
+          include individually encrypted IMAP/POP3 mailboxes and OpenPGP support.
+          The free plan is forwarding only, with no mailbox. Audited by Cure53.
       notableMentions:
       - name: HushMail
         url: https://www.hushmail.com
@@ -1093,6 +1104,7 @@ categories:
       - name: Forward Email
         url: https://forwardemail.net
         icon: https://forwardemail.net/img/android-chrome-192x192.png
+        openSource: true
         github: forwardemail/forwardemail.net
         securityAudited: true
         subreddit: forwardemail
@@ -3821,6 +3833,26 @@ categories:
           LibreOffice, but comes with the simpler and more modern web interface
           of Collabora Online.
 
+    ############################
+    ###### Document Tools ######
+    ############################
+    - name: Document Tools
+      alternativeTo: ['adobe reader', 'adobe acrobat']
+      intro: |
+        These tools can handle the basic operations of their commercial
+        equivalents without compromising your privacy.
+      services:
+      - name: BentoPDF
+        url: https://bentopdf.com
+        github: alam00000/bentopdf
+        icon: https://www.bentopdf.com/images/favicon.svg
+        openSource: true
+        discordInvite: Bgq3Ay3f2w
+        description: |
+          A self-hosted toolkit for simple and advanced operations to edit, sign
+          and prepare your PDF files from within your browser. All processing
+          happens locally on your device.
+
   - name: Utilities
     sections:
     ##############################
@@ -3979,8 +4011,20 @@ categories:
           and it needs no sensitive permissions, so it can't read the sites you visit.
           **Download**: [Chrome](https://chromewebstore.google.com/detail/pgp-tools-encrypt-decrypt/pgpcdgggohpbombhkffjoiiafdlfcpgp) - [Edge](https://microsoftedge.microsoft.com/addons/detail/pgp-tools-encrypt-decr/ngdbamkfldpokifphlmbflhoaepkcehf)
 
+      - name: PGP Converter
+        url: https://pgp-converter.com
+        icon: https://pgp-converter.com/icons/icon-192.png
+        github: polyym/pgp-converter
+        openSource: true
+        followWith: Web
+        description: |
+          Encrypts, decrypts, signs and verifies PGP text and makes key pairs in the browser.
+          No ads; works offline and can be self-hosted. Builds are signed, but must be checked by hand.
+          No keyring or file encryption; private keys are safer in GnuPG.
+
       wordOfWarning: >
         Browser extensions are inherently more risky, given how exposed they are and that updates happen automatically.
+        Browser web apps are similar: the server can send different code on any visit, and a key pasted into a page is exposed to extensions and to the browser itself.
         For long-term storage and important keys, prefer a hardware token or offline desktop app.
 
 
