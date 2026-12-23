@@ -84,12 +84,15 @@ def harden(page):
 
 
 DEAD_LINKS = set()  # filled from additions.yml
+MOVED_LINKS = {}  # filled from additions.yml: old address -> current one
 
 
 def link(m):
-    if html.unescape(m.group(2)) in DEAD_LINKS:
+    url = html.unescape(m.group(2))
+    if url in DEAD_LINKS:
         return m.group(1) + " (page no longer online)"
-    return '<a href="{}" target="_blank" rel="noopener noreferrer">{}</a>'.format(m.group(2), m.group(1))
+    url = html.escape(MOVED_LINKS.get(url, url))
+    return '<a href="{}" target="_blank" rel="noopener noreferrer">{}</a>'.format(url, m.group(1))
 
 
 def md(t):
@@ -116,7 +119,7 @@ def mentions(v):
     items = []
     for m in v:
         if isinstance(m, dict):
-            items.append({"n": m.get("name", ""), "u": "" if m.get("url") in DEAD_LINKS else m.get("url", ""), "d": md(m.get("description"))})
+            items.append({"n": m.get("name", ""), "u": "" if m.get("url") in DEAD_LINKS else MOVED_LINKS.get(m.get("url"), m.get("url", "")), "d": md(m.get("description"))})
         else:
             items.append({"n": str(m), "u": "", "d": ""})
     return {"text": "", "items": items}
@@ -172,6 +175,7 @@ def dataset():
             extra = yaml.safe_load(f)
         merge_additions(raw, extra)
         DEAD_LINKS.update(extra.get("dead_links") or [])
+        MOVED_LINKS.update(extra.get("moved_links") or {})
 
     out = []
     for c in raw["categories"]:

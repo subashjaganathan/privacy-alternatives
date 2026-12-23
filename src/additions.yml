@@ -112,6 +112,15 @@ fixes:
   - {section: Developer Tools, tool: gitGost, key: url, was: "https://gitgost.fly.dev", now: "https://github.com/livrasand/gitGost"}
   - {section: Virtual Private Networks, tool: Azire, key: iosApp, was: "https://apps.apple.com/us/app/azirevpn/id6444623166", now: ""}
   - {section: Task Management, tool: Super Productivity, key: iosApp, was: "https://apps.apple.com/us/app/super-productivity/id6587185806", now: ""}
+  - {section: "Search Engines", tool: "PriEco", key: codeberg, was: "https://codeberg.org/JojoYou/PriEco/", now: "JojoYou/PriEco"}
+  - {section: "Virtual Phone Numbers", tool: "Crypton.sh", key: github, was: "rinzlerch/user-encryption-wrapper", now: null}
+  - {section: "Browser Extensions", tool: "LibRedirect", key: url, was: "https://libredirect.manerakai.com", now: "https://github.com/libredirect/browser_extension"}
+  - {section: "Self-Hosted Network Security", tool: "IPFire", key: github, was: "ipfire/ipfire-2.x", now: null}
+  - {section: "Self-Hosted Network Security", tool: "IPFire", key: openSource, was: null, now: true}
+  - {section: "Firewalls", tool: "IPFire", key: github, was: "ipfire/ipfire-2.x", now: null}
+  - {section: "Firewalls", tool: "IPFire", key: openSource, was: null, now: true}
+  - {section: "Data Erasers", tool: "Eraser", key: url, was: "https://eraser.heidi.ie", now: "https://sourceforge.net/projects/eraser/"}
+  - {section: "Linux Defenses", tool: "ClamTk", key: github, was: "dave_m/clamtk", now: "dave-theunsub/clamtk"}
 notes:
   - {section: Mobile Apps, tool: Bouncer, link: "https://play.google.com/store/apps/details?id=com.samruston.permission", text: "Not available on Google Play when checked in December 2026."}
   - {section: Mobile Apps, tool: Secure Task, link: "https://play.google.com/store/apps/details?id=com.balda.securetask", text: "Not available on Google Play when checked in December 2026."}
@@ -131,3 +140,28 @@ dead_links:
   - "https://www.privacytools.io/browsers/#webrtc"
   - "https://www.wired.co.uk/article/microsoft-teams-meeting-data-privacy"
   - "https://www.wired.co.uk/article/slack-privacy-settings-notifications"
+  - "https://www.mitro.co"
+  - "https://passopolis.com"
+  - "https://cybernews.com/privacy/discord-privacy-tips-that-you-should-use-in-2020/"
+  - "https://vpnleaks.com/"
+  - "https://f-droid.org/en/packages/com.smilla.greentooth/"
+  - "https://laverna.cc/"
+  - "https://www.ipredia.org"
+  - "https://www.tens.af.mil/"
+  - "https://openassistant.org"
+  - "https://www.perfect-privacy.com/en/features/trackstop?a_aid=securitychecklist"
+  - "https://www.peteyvid.com"
+  - "http://pen.io"
+  - "https://iosninja.io/ipa-library/download-youtube-plus-ipa-ios"
+
+# Links in the notes that have a current address, and referral links swapped for the plain site.
+moved_links:
+  "https://3g2upl4pq6kufc4m.onion": "https://duckduckgogg42xjoc72x3sjasowoarfbgcmvfimaftt6twagswzczad.onion/"
+  "https://protonirockerxow.onion": "https://protonmailrmez3lotccipshtkleegetolb73fuirgj7r4o4vfu7ozyd.onion/"
+  "https://dev.lemmy.ml": "https://join-lemmy.org"
+  "https://newpipe.schabi.org/": "https://newpipe.net"
+  "https://www.anrdoezrs.net/click-9242873-13842740": "https://www.purevpn.com"
+  "https://www.kqzyfj.com/l5115shqnhp4E797DC8467D69A6D": "https://nordvpn.com"
+  "https://www.binance.com/en/register?ref=X2BHKID1": "https://www.binance.com"
+  "https://iridiumbrowser.de/": "https://github.com/iridium-browser"
+  "https://newpipe.schabi.org": "https://newpipe.net"
