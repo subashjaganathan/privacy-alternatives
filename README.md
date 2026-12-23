@@ -60,7 +60,7 @@ static host.
 To rebuild from the dataset:
 
 ```bash
-pip install pyyaml
+pip install -r requirements.txt
 python build.py            # build from the dataset in src/
 python build.py --refresh  # download the latest dataset first, then build
 ```

@@ -1,0 +1,26 @@
+name: CI
+
+# docs/ is generated. This catches hand edits to docs/ and edits to src/ that were
+# never built, both of which the monthly refresh would otherwise overwrite or surprise.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - run: python build.py
+      - name: docs/ matches src/ (ignoring the build date)
+        run: git diff --exit-code -I'Data snapshot 20' -- docs || { echo "::error::Run python build.py and commit docs/"; exit 1; }
