@@ -1,0 +1,133 @@
+# Our own additions to the Awesome Privacy dataset. build.py merges this file on top of
+# awesome-privacy.yml, so the monthly refresh never overwrites it. An entry is skipped as soon as
+# the upstream list has a tool with the same name in the same section, and a fix is skipped as soon
+# as upstream changes the value it corrects.
+categories:
+  - name: AI
+    sections:
+      - name: AI Assistants
+        alternativeTo: [ChatGPT, Google Gemini, Microsoft Copilot, Claude, Meta AI]
+        intro: >-
+          Whatever you type into an online assistant is sent to somebody else's computer, and may be kept, reviewed by
+          people or used for training. The most private option is a model that runs on your own device. The next best is
+          a service that promises not to log or train on your chats.
+        wordOfWarning: >-
+          Never paste passwords, client data, medical records or ID documents into an online assistant, whichever one
+          you use. Models can also be confidently wrong, so check anything important.
+        services:
+          - name: Ollama
+            url: https://ollama.com
+            github: ollama/ollama
+            openSource: true
+            followWith: Windows, MacOS, Linux
+            description: >-
+              Runs open models such as Llama, Gemma and Qwen on your own computer. Local models work without an internet
+              connection and your prompts stay on the machine. Its optional cloud models do not, so choose a local one.
+          - name: Jan
+            url: https://jan.ai
+            github: janhq/jan
+            openSource: true
+            followWith: Windows, MacOS, Linux
+            description: >-
+              A friendly desktop chat app that downloads a model and runs it offline. The easiest starting point if you
+              do not like the command line. It can also connect to online services, but only if you add them yourself.
+          - name: Lumo
+            url: https://lumo.proton.me
+            github: ProtonMail/WebClients
+            followWith: Hosted
+            description: >-
+              An online assistant from the makers of Proton Mail. Proton states that it keeps no logs of your chats,
+              does not train on them, and stores saved conversations with zero-access encryption. The web app's source
+              code is published.
+          - name: Duck.ai
+            url: https://duck.ai
+            followWith: Hosted
+            description: >-
+              DuckDuckGo's free gateway to several well-known AI models, with no account needed. It removes your IP
+              address before passing on your question. The model provider still receives the text itself, so keep
+              personal details out of it.
+  - name: Smart Home & IoT
+    sections:
+      - name: Voice Assistants
+        services:
+          - name: Home Assistant Assist
+            url: https://www.home-assistant.io/voice_control/
+            github: home-assistant/core
+            openSource: true
+            followWith: Self-Hosted
+            description: >-
+              The voice control built into Home Assistant. It can turn speech into commands entirely on hardware in your
+              home, so nothing you say has to leave the house. Check the settings, because cloud processing is also
+              offered.
+      - name: Smart Home
+        services:
+          - name: Home Assistant
+            url: https://www.home-assistant.io
+            github: home-assistant/core
+            openSource: true
+            followWith: Self-Hosted
+            description: >-
+              The most widely used open source hub for smart homes. It runs on a small computer in your house and
+              controls devices from many brands locally, instead of through each maker's cloud.
+          - name: openHAB
+            url: https://www.openhab.org
+            github: openhab/openhab-core
+            openSource: true
+            followWith: Self-Hosted
+            description: >-
+              A vendor-neutral home automation platform that runs locally and does not need a cloud service. It takes
+              more setting up than Home Assistant, in exchange for very detailed control over rules.
+  - name: Media
+    sections:
+      - name: E-Book Readers
+        services:
+          - name: KOReader
+            url: https://koreader.rocks
+            github: koreader/koreader
+            openSource: true
+            followWith: Kindle, Kobo, Android, Linux
+            description: >-
+              A document reader for e-ink devices and Android that opens EPUB, PDF and many other formats, with no
+              account and no reading history sent to a bookshop.
+          - name: Calibre
+            url: https://calibre-ebook.com
+            github: kovidgoyal/calibre
+            openSource: true
+            followWith: Windows, MacOS, Linux
+            description: >-
+              Manages, converts and reads e-books on your own computer, and copies them to most e-readers by cable
+              without using the maker's cloud.
+          - name: Foliate
+            url: https://johnfactotum.github.io/foliate/
+            github: johnfactotum/foliate
+            openSource: true
+            followWith: Linux
+            description: >-
+              A clean, modern e-book reader for the Linux desktop, with bookmarks and notes stored on your device.
+
+# Links that no longer worked when checked on 23 December 2026.
+fixes:
+  - {section: Digital Notes, tool: VNote, key: url, was: "https://app.vnote.fun/en_us/", now: "https://github.com/vnotex/vnote"}
+  - {section: Desktop Operating Systems, tool: Tails, key: url, was: "https://tails.boum.org/", now: "https://tails.net"}
+  - {section: Developer Tools, tool: gitGost, key: url, was: "https://gitgost.fly.dev", now: "https://github.com/livrasand/gitGost"}
+  - {section: Virtual Private Networks, tool: Azire, key: iosApp, was: "https://apps.apple.com/us/app/azirevpn/id6444623166", now: ""}
+  - {section: Task Management, tool: Super Productivity, key: iosApp, was: "https://apps.apple.com/us/app/super-productivity/id6587185806", now: ""}
+notes:
+  - {section: Mobile Apps, tool: Bouncer, link: "https://play.google.com/store/apps/details?id=com.samruston.permission", text: "Not available on Google Play when checked in December 2026."}
+  - {section: Mobile Apps, tool: Secure Task, link: "https://play.google.com/store/apps/details?id=com.balda.securetask", text: "Not available on Google Play when checked in December 2026."}
+
+# Pages mentioned in the notes that answered "not found" on 23 December 2026. The text stays, the link goes.
+dead_links:
+  - "https://github.com/Awesome-Windows/Awesome#security"
+  - "https://kb.mailbox.org/display/MBOKBEN/Using+catch-all+alias+with+own+domain"
+  - "https://libredirect.github.io/download_chromium.html"
+  - "https://nixnet.services/dns"
+  - "https://play.google.com/store/apps/dev?id=9070296388022589266"
+  - "https://spideroak.com/personal/encryptr?ref=awesome-privacyr"
+  - "https://srlabs.de/bites/smart-spies"
+  - "https://store.nethunter.com/en/packages"
+  - "https://uk.norton.com/internetsecurity-privacy-is-my-personal-data-really-gone-when-its-deleted-from-a-device.html"
+  - "https://www.goldenfrog.com/cyphr"
+  - "https://www.privacytools.io/browsers/#webrtc"
+  - "https://www.wired.co.uk/article/microsoft-teams-meeting-data-privacy"
+  - "https://www.wired.co.uk/article/slack-privacy-settings-notifications"

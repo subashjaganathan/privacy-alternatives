@@ -23,6 +23,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(ROOT, "src")
 OUT = os.path.join(ROOT, "docs")
 DATA_FILE = os.path.join(SRC, "awesome-privacy.yml")
+ADDITIONS_FILE = os.path.join(SRC, "additions.yml")
 UPSTREAM = "https://raw.githubusercontent.com/Lissy93/awesome-privacy/main/awesome-privacy.yml"
 
 PAGES = [
@@ -82,6 +83,15 @@ def harden(page):
             '<meta http-equiv="Content-Security-Policy" content="{}">\n'.format(csp) + page)
 
 
+DEAD_LINKS = set()  # filled from additions.yml
+
+
+def link(m):
+    if html.unescape(m.group(2)) in DEAD_LINKS:
+        return m.group(1) + " (page no longer online)"
+    return '<a href="{}" target="_blank" rel="noopener noreferrer">{}</a>'.format(m.group(2), m.group(1))
+
+
 def md(t):
     """The dataset holds Markdown; render the inline subset we use."""
     if not t:
@@ -89,10 +99,10 @@ def md(t):
     t = " ".join(str(t).split())
     t = html.escape(t)
     t = re.sub(r"`([^`]+)`", r"<code>\1</code>", t)
-    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
-               r'<a href="\2" target="_blank" rel="noopener noreferrer">\1</a>', t)
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^)\s]+)\)", link, t)
     t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"(?<![\w/])_([^_]+)_(?![\w])", r"<em>\1</em>", t)
+    t = re.sub(r"(?<![\w*])\*([^*\s][^*]*?)\*(?![\w*])", r"<em>\1</em>", t)
     t = re.sub(r"&lt;br\s*/?&gt;", "<br>", t)
     return t
 
@@ -106,10 +116,48 @@ def mentions(v):
     items = []
     for m in v:
         if isinstance(m, dict):
-            items.append({"n": m.get("name", ""), "u": m.get("url", ""), "d": md(m.get("description"))})
+            items.append({"n": m.get("name", ""), "u": "" if m.get("url") in DEAD_LINKS else m.get("url", ""), "d": md(m.get("description"))})
         else:
             items.append({"n": str(m), "u": "", "d": ""})
     return {"text": "", "items": items}
+
+
+def merge_additions(raw, extra):
+    """Lay src/additions.yml over the upstream dataset. Upstream always wins on a clash."""
+    for c in extra.get("categories") or []:
+        cat = next((x for x in raw["categories"] if x["name"] == c["name"]), None)
+        if cat is None:
+            cat = {"name": c["name"], "sections": []}
+            raw["categories"].append(cat)
+        for s in c["sections"]:
+            sec = next((x for x in cat["sections"] if x["name"] == s["name"]), None)
+            if sec is None:
+                sec = {k: v for k, v in s.items() if k != "services"}
+                cat["sections"].append(sec)
+            have = sec.get("services") or []
+            names = {x["name"].lower() for x in have}
+            sec["services"] = have + [x for x in s["services"] if x["name"].lower() not in names]
+
+    def tool(rule):
+        return [x for c in raw["categories"] for s in c["sections"] if s["name"] == rule["section"]
+                for x in (s.get("services") or []) if x["name"] == rule["tool"]]
+    for rule in extra.get("fixes") or []:
+        for x in tool(rule):
+            if x.get(rule["key"]) == rule["was"]:
+                x[rule["key"]] = rule["now"]
+    for rule in extra.get("notes") or []:
+        for x in tool(rule):
+            if x.get("url") == rule["link"]:
+                x["description"] = "{} **{}**".format((x.get("description") or "").strip(), rule["text"])
+
+
+def says_open_source(x):
+    """Upstream leaves the flag off many tools whose own description says "open source" and links the code."""
+    text = " ".join(str(x.get("description") or "").lower().replace("-", " ").split())
+    if x["name"] == "Koofr":  # only its optional encryption tool is open source, not the service
+        return False
+    return bool((x.get("github") or x.get("codeberg") or x.get("git")) and x.get("openSource") is None
+                and "open source" in text and not re.search(r"(not|n't|isn.t|partially|non|closed|formerly|parts? of)[^.]{0,30}open source", text))
 
 
 def dataset():
@@ -119,6 +167,11 @@ def dataset():
         sys.exit("PyYAML is required:  pip install pyyaml")
     with open(DATA_FILE, encoding="utf-8") as f:
         raw = yaml.safe_load(f)
+    if os.path.exists(ADDITIONS_FILE):
+        with open(ADDITIONS_FILE, encoding="utf-8") as f:
+            extra = yaml.safe_load(f)
+        merge_additions(raw, extra)
+        DEAD_LINKS.update(extra.get("dead_links") or [])
 
     out = []
     for c in raw["categories"]:
@@ -136,7 +189,7 @@ def dataset():
             for x in (s.get("services") or []):
                 repo = None
                 if x.get("github"):
-                    repo = ["GitHub", "https://github.com/" + x["github"]]
+                    repo = ["GitHub", "https://github.com/" + x["github"].replace("https://github.com/", "")]
                 elif x.get("codeberg"):
                     repo = ["Codeberg", "https://codeberg.org/" + x["codeberg"]]
                 elif x.get("git"):
@@ -146,7 +199,7 @@ def dataset():
                     "u": x["url"],
                     "d": md(x.get("description")),
                     "f": x.get("followWith") or "",
-                    "os": bool(x.get("openSource")),
+                    "os": bool(x.get("openSource")) or says_open_source(x),
                     "au": bool(x.get("securityAudited")),
                     "cr": bool(x.get("acceptsCrypto")),
                     "repo": repo,

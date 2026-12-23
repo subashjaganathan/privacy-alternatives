@@ -73,6 +73,7 @@ The Atlas and List footers show the build date, so you can tell how current a co
 
 ```
 src/awesome-privacy.yml   the dataset
+src/additions.yml         our own tools, link fixes and notes, merged on top at build time
 src/*.tpl.html            one template per page
 build.py                  the generator
 docs/                     build output — GitHub Pages serves this folder

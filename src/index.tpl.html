@@ -1,4 +1,5 @@
 <title>Privacy Index</title>
+<meta name="description" content="Find private, open source alternatives to the apps you already use. __TOOLS__ tools in __CATEGORIES__ categories, searchable by the product each one replaces.">
 <style>/* self-hosted font (latin) - no third-party requests */
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/Inter-var.woff2) format('woff2');}
 </style>
@@ -60,7 +61,7 @@ header.bar{position:sticky; top:0; z-index:40; background:color-mix(in srgb, var
 #q:hover{border-color:#d0d5dd;}
 #q:focus{outline:none; background:var(--card); border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-soft);}
 #q::placeholder{color:var(--ink-3);}
-.kbd{position:absolute; right:10px; font-size:11px; color:var(--ink-3); border:1px solid var(--rule); border-radius:5px; padding:1px 7px; background:var(--card);}
+.kbd{position:absolute; right:10px; font-size:12px; color:var(--ink-3); border:1px solid var(--rule); border-radius:5px; padding:1px 7px; background:var(--card);}
 .chips{display:flex; gap:6px; flex-wrap:wrap;}
 .chip{font:500 13px/1 "Inter",sans-serif; border:1px solid var(--rule); background:var(--card); color:var(--ink-2);
   padding:8px 12px; border-radius:999px; cursor:pointer; transition:border-color .15s, color .15s, background-color .15s;}
@@ -94,7 +95,14 @@ nav.rail .lbl{margin-bottom:10px; padding-left:12px;}
 
 /* ---------- hero ---------- */
 .hero{padding:56px 0 40px; border-bottom:1px solid var(--rule);}
-.hero-top{display:grid; grid-template-columns:minmax(0,1fr) 360px; gap:48px; align-items:center;}
+.hero-top{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,460px); gap:32px; align-items:center;}
+.hero-art{min-width:0;} .hero-art > img{display:block; width:100%; height:auto; margin-top:-24px;} .hero-art .swapcard{width:min(320px,100%); margin:-44px auto 0;}
+.first{margin-top:48px;} .first h2{font-size:24px; line-height:1.25; letter-spacing:-.02em; margin:0;} .first > p{margin:6px 0 0; font-size:16px; color:var(--ink-2);}
+.first ol{list-style:none; counter-reset:f; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0; margin:20px 0 0; padding:0; border:1px solid var(--rule); border-radius:12px; overflow:hidden;}
+.first li{counter-increment:f; border-left:1px solid var(--rule);} .first li:first-child{border-left:0;}
+.first a{display:block; height:100%; padding:18px; color:var(--ink); text-decoration:none;} .first a::before{content:counter(f); display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--accent); color:var(--on-accent); font-size:14px; font-weight:700;}
+.first b{display:block; margin-top:14px; font-size:17px;} .first span{display:block; margin-top:4px; font-size:14.5px; line-height:1.5; color:var(--ink-2);} .first a:hover{background:var(--accent-soft);}
+@media (max-width:1100px){ .first ol{grid-template-columns:1fr;} .first li{border-left:0; border-top:1px solid var(--rule);} .first li:first-child{border-top:0;} .first a{display:grid; grid-template-columns:28px 1fr; gap:0 14px; padding:14px 16px;} .first a::before{grid-row:1/3;} .first b{margin-top:0;} }
 .hero-copy .lbl{color:var(--accent);}
 .hero h1{margin:14px 0 0; font-size:clamp(36px,5vw,58px); line-height:1.05; letter-spacing:-.035em; font-weight:700; text-wrap:balance; max-width:17ch;}
 .hero h1 em{font-style:normal; color:var(--accent);}
@@ -132,7 +140,7 @@ nav.rail .lbl{margin-bottom:10px; padding-left:12px;}
   background:color-mix(in srgb, var(--c) 7%, var(--card)); box-shadow:inset 0 3px 0 var(--c); transition:background-color .15s, border-color .15s;}
 .seg:hover{background:color-mix(in srgb, var(--c) 15%, var(--card)); border-color:color-mix(in srgb, var(--c) 45%, var(--rule));}
 .seg b{position:absolute; left:8px; top:9px; font-size:13px; font-weight:650; color:var(--ink); font-variant-numeric:tabular-nums;}
-.seg span{position:absolute; left:8px; right:6px; bottom:6px; font-size:11px; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left;}
+.seg span{position:absolute; left:8px; right:6px; bottom:6px; font-size:12px; color:var(--ink-2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; text-align:left;}
 .strip-legend{font-size:12.5px; color:var(--ink-3); display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;}
 .rings{display:flex; gap:12px; align-items:stretch;}
 .ring{border:1px solid var(--rule); background:var(--card); border-radius:12px; padding:16px 18px 14px; display:grid; justify-items:center; align-content:center; gap:8px; min-width:124px;}
@@ -226,7 +234,7 @@ footer a{color:var(--ink-2);}
 
 /* ---------- motion ---------- */
 @keyframes pa-rise{from{opacity:0; translate:0 14px;} to{opacity:1; translate:none;}}
-.hero-copy > *, .swapcard, .dash{animation:pa-rise .7s cubic-bezier(.16,1,.3,1) both;}
+.hero-copy > *, .hero-art > img, .swapcard, .dash{animation:pa-rise .7s cubic-bezier(.16,1,.3,1) both;}
 .hero-copy > :nth-child(2){animation-delay:.06s;}
 .hero-copy > :nth-child(3){animation-delay:.12s;}
 .swapcard{animation-delay:.18s;}
@@ -237,7 +245,7 @@ footer a{color:var(--ink-2);}
 
 /* ---------- responsive ---------- */
 @media (max-width:1120px){
-  .hero-top{grid-template-columns:1fr; gap:32px;}
+  .hero-top{grid-template-columns:1fr; gap:24px;} .hero-art{display:contents;} .hero-art > img{order:-1; width:min(100%,340px); margin:-20px auto -12px;} .hero-art .swapcard{margin:0; width:100%;}
   .swapcard{max-width:460px;}
   .dash{grid-template-columns:1fr;}
   .rings{flex-wrap:wrap;}
@@ -324,12 +332,26 @@ footer a{color:var(--ink-2);}
       <h1>Swap the tools that <em>watch you</em> for ones that don&rsquo;t.</h1>
       <p class="intro">__TOOLS_WORDS__ privacy-respecting apps and services, grouped by the mainstream product each one replaces. Every entry is flagged for open source code, published security audits, and anonymous payment, so you can see what you&rsquo;re trusting before you install it.</p>
         </div>
+        <div class="hero-art">
+        <img src="img/swap.webp" width="1200" height="960" alt="">
         <div class="swapcard tint" id="swap" aria-hidden="true">
           <div class="sw-lbl"><span>Swap spotlight</span><span>real picks from the list</span></div>
           <div class="sw-body"></div>
           <div class="sw-dots"></div>
         </div>
+        </div>
       </div>
+      <section class="first" aria-labelledby="first-h">
+        <h2 id="first-h">New here? Make these five swaps first</h2>
+        <p>They protect the most, cost little or nothing, and take about an afternoon in total.</p>
+        <ol id="first">
+          <li><a href="#" data-sec="Password Managers"><b>Passwords</b><span>Move them into a password manager, so every account gets its own.</span></a></li>
+          <li><a href="#" data-sec="2-Factor Authentication"><b>Two-step login</b><span>Use an authenticator app, not codes by SMS.</span></a></li>
+          <li><a href="#" data-sec="Browsers"><b>Browser</b><span>Choose one that blocks trackers from the start.</span></a></li>
+          <li><a href="#" data-sec="Search Engines"><b>Search</b><span>Stop building a history of everything you look up.</span></a></li>
+          <li><a href="#" data-sec="Encrypted Messaging"><b>Messages</b><span>Move your closest chats to an encrypted app.</span></a></li>
+        </ol>
+      </section>
       <div class="dash">
         <div class="dash-main">
           <div class="stats" id="stats"></div>
@@ -392,6 +414,7 @@ var ICONS = {
   "Smart Home & IoT": '<path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/>',
   "Finance": '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18M7 15h3"/>',
   "Social": '<circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.2a3.2 3.2 0 010 6M18 20c0-2.6-1-4.4-2.5-5.4"/>',
+  "AI": '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
   "Media": '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.5l5 2.5-5 2.5z"/>',
   "Creativity": '<path d="M12 3a9 9 0 100 18c1.4 0 2-.9 2-1.8 0-1.6-1.4-1.9-1.4-3 0-.9.8-1.6 1.8-1.6H16a5 5 0 005-5c0-3.7-4-6.6-9-6.6z"/><circle cx="8" cy="10" r="1.1" fill="currentColor"/><circle cx="12" cy="7.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="10.5" r="1.1" fill="currentColor"/>'
 };
@@ -403,7 +426,7 @@ function icon(name){
 var CAT_COLORS = {
   "Essentials":"#0f62fe", "Communication":"#8a3ffc", "Security Tools":"#da1e28", "Networking":"#0072c3",
   "Productivity":"#198038", "Utilities":"#ba4e00", "Operating Systems":"#6929c4", "Development":"#007d79",
-  "Smart Home & IoT":"#8e6a00", "Finance":"#0e6027", "Social":"#d02670", "Media":"#a2191f", "Creativity":"#00539a"
+  "Smart Home & IoT":"#8e6a00", "Finance":"#0e6027", "Social":"#d02670", "Media":"#a2191f", "Creativity":"#00539a", "AI":"#491d8b"
 };
 var SPARE = ["#0f62fe", "#8a3ffc", "#007d79", "#0072c3", "#198038", "#ba4e00"];
 function catColor(name){ return CAT_COLORS[name] || SPARE[hue(name) % SPARE.length]; }
@@ -420,7 +443,7 @@ function tileStyle(n){ var h = hue(n); return "--a:" + (100 + h % 80) + "deg;--m
     /* each band carries its category colour as --c; CSS uses it for the top edge and a light tint */
     var col = catColor(d.name);
     var wide = d.n / nSvc * 100;
-    return '<button class="seg" data-go="' + d.id + '" style="flex:' + d.n + ' 1 0; --c:' + col + '" ' +
+    return '<button class="seg" data-go="' + d.id + '" aria-label="' + esc(d.name) + ', ' + d.n + ' tools" style="flex:' + d.n + ' 1 0; --c:' + col + '" ' +
       'title="' + esc(d.name) + ": " + d.n + ' alternatives (' + Math.round(wide) + '% of the list)">' +
       (wide > 6 ? "<b>" + d.n + "</b>" : "") + (wide > 9 ? "<span>" + esc(d.name) + "</span>" : "") + "</button>";
   }).join("");
@@ -765,6 +788,10 @@ function openHash(){
   setTimeout(function(){ el.classList.remove("flash"); }, 1600);
 }
 addEventListener("hashchange", openHash);
+/* "first five": point each step at its section */
+[].forEach.call(document.querySelectorAll("#first a"), function(a){
+  a.setAttribute("href", "#s-" + slug(a.dataset.sec));
+});
 
 railEl.addEventListener("click", function(e){
   var a = e.target.closest("a");

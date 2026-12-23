@@ -1,4 +1,5 @@
 <title>Privacy Atlas</title>
+<meta name="description" content="A visual atlas of __TOOLS__ privacy-respecting apps and services, mapped against the mainstream products they replace.">
 <style>/* self-hosted font (latin) - no third-party requests */
 @font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/Inter-var.woff2) format('woff2');}
 </style>
@@ -54,7 +55,7 @@ a{color:var(--shield);}
 button{font:inherit; color:inherit;}
 code{font-family:"Inter",-apple-system,"Segoe UI",sans-serif; font-size:.85em; background:var(--line-soft); padding:1px 5px; border-radius:4px;}
 .mono{font-family:"Inter",-apple-system,"Segoe UI",sans-serif; font-variant-numeric:tabular-nums;}
-.eyebrow{font-family:"Inter",sans-serif; font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-3); margin:0;}
+.eyebrow{font-family:"Inter",sans-serif; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-3); margin:0;}
 
 /* ============ scroll progress ============ */
 #prog{position:fixed; top:0; left:0; height:2px; width:0; z-index:60; background:linear-gradient(90deg,var(--shield-2),var(--shield)); box-shadow:0 0 12px var(--shield-glow);}
@@ -69,7 +70,7 @@ code{font-family:"Inter",-apple-system,"Segoe UI",sans-serif; font-size:.85em; b
 .cmdk{display:flex; align-items:center; gap:10px; border:1px solid var(--line); background:var(--surface); color:var(--ink-3);
   border-radius:10px; padding:8px 12px; cursor:pointer; font-size:13.5px; min-width:230px;}
 .cmdk:hover{border-color:var(--shield); color:var(--ink);}
-.cmdk kbd{margin-left:auto; font-family:"Inter",sans-serif; font-size:10.5px; border:1px solid var(--line); border-radius:5px; padding:2px 6px; background:var(--ground);}
+.cmdk kbd{margin-left:auto; font-family:"Inter",sans-serif; font-size:12px; border:1px solid var(--line); border-radius:5px; padding:2px 6px; background:var(--ground);}
 .ghost{border:1px solid var(--line); background:var(--surface); border-radius:10px; height:36px; padding:0 12px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; font-size:13px; color:var(--ink-2);}
 .ghost:hover{border-color:var(--shield); color:var(--ink);}
 .ghost svg{width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:1.7;}
@@ -78,6 +79,8 @@ code{font-family:"Inter",-apple-system,"Segoe UI",sans-serif; font-size:.85em; b
 /* ============ hero ============ */
 .wrap{max-width:1360px; margin:0 auto; padding:0 24px;}
 .hero{padding:96px 0 72px; position:relative;}
+.hero-img{position:absolute; right:0; top:210px; width:min(38%,540px); height:auto;} .hero > :not(img){position:relative;}
+@media (max-width:1000px){ .hero-img{position:static; width:min(100%,460px); margin:0 auto 12px; display:block;} }
 .hero h1{margin:18px 0 0; font-family:"Inter",-apple-system,"Segoe UI",sans-serif; font-weight:400; font-size:clamp(46px,8.2vw,104px); line-height:.94; letter-spacing:-.02em; max-width:14ch; text-wrap:balance;}
 .hero h1 .hl{color:var(--shield); font-style:italic;}
 .lede{font-size:19px; line-height:1.6; color:var(--ink-2); max-width:56ch; margin:26px 0 0; font-weight:300;}
@@ -159,7 +162,7 @@ code{font-family:"Inter",-apple-system,"Segoe UI",sans-serif; font-size:.85em; b
 .card p{margin:0; font-size:13.5px; line-height:1.5; color:var(--ink-2); font-weight:300;
   display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;}
 .card .flags{display:flex; gap:6px; flex-wrap:wrap; margin-top:auto; padding-top:4px;}
-.flag{font-family:"Inter",sans-serif; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; padding:3px 7px; border-radius:6px; display:inline-flex; align-items:center; gap:5px;}
+.flag{font-family:"Inter",sans-serif; font-size:12px; letter-spacing:0; padding:3px 7px; border-radius:6px; display:inline-flex; align-items:center; gap:5px;}
 .flag::before{content:""; width:5px; height:5px; border-radius:50%; background:currentColor;}
 .f-os{background:var(--keep-bg); color:var(--keep);}
 .f-au{background:var(--shield-bg); color:var(--shield);}
@@ -276,6 +279,7 @@ footer a{color:var(--ink-2);}
 
 <main class="wrap">
   <section class="hero">
+    <img class="hero-img" src="img/swap.webp" width="1200" height="960" alt="">
     <p class="eyebrow">__TOOLS__ alternatives &middot; __SECTIONS__ swap-outs &middot; __CATEGORIES__ categories</p>
     <h1>Every app you use is a <span class="hl">choice</span> about who watches.</h1>
     <p class="lede">An atlas of privacy-respecting software, mapped against the mainstream product each one replaces. Filter by what you actually care about &mdash; open code, a published audit, payment that isn&rsquo;t tied to your name &mdash; then read the case for each pick before you switch.</p>
